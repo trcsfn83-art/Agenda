@@ -1,5 +1,6 @@
-/* Agenda: copia locale del programma per aprirla subito, anche senza internet. I dati non passano da qui. */
-const CACHE='agenda-v3', FONTS='agenda-fonts-v1';
+/* Agenda: copia locale del programma per aprirla subito, anche senza internet, e arrivo delle notifiche.
+   I dati dell'agenda non passano da qui. */
+const CACHE='agenda-v4', FONTS='agenda-fonts-v2';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==FONTS).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
@@ -23,4 +24,20 @@ self.addEventListener('fetch',e=>{
   if(url.host==='fonts.googleapis.com'||url.host==='fonts.gstatic.com'){
     e.respondWith(caches.open(FONTS).then(c=>c.match(req).then(m=>m||fetch(req).then(r=>{if(r.ok||r.type==='opaque') c.put(req,r.clone()); return r;}))));
   }
+});
+/* Notifiche: arrivano dal tuo script Google, anche ad agenda chiusa. */
+self.addEventListener('push',e=>{
+  let m={}; try{m=e.data?e.data.json():{};}catch(x){try{m={b:e.data.text()};}catch(y){}}
+  const opts={body:m.b||'',icon:'icon-192.png',badge:'icon-192.png',data:{d:m.d||''},timestamp:Date.now()};
+  if(m.tag) opts.tag=m.tag;
+  e.waitUntil(self.registration.showNotification(m.t||'Agenda',opts));
+});
+self.addEventListener('notificationclick',e=>{
+  e.notification.close();
+  const d=(e.notification.data||{}).d||'';
+  const url=new URL('./'+(d?'#giorno='+d:''),self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{
+    for(const c of cs){if(c.url.indexOf(self.registration.scope)===0){if(d) c.postMessage({apri:d}); return c.focus();}}
+    return self.clients.openWindow(url);
+  }));
 });

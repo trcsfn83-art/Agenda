@@ -7,39 +7,46 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Agenda">
-<meta name="theme-color" content="#E5E4EB" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121117" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121626" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Agenda settimanale personale. I dati restano sul tuo dispositivo e nel file che salvi tu.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Agenda di…</title>
+<meta name="claude:search" content="Agenda settimanale personale che si sfoglia come un libro: settimane su due pagine, planning annuale, compleanni, elenchi e pagine di appunti. Stile a inchiostro blu su carta bianca, numeri dei giorni in Bodoni ed evidenziatore giallo sul giorno di oggi. Simile a un'agenda di carta o a un planner settimanale.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" id="gfont" media="print" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;600;700&family=Red+Hat+Text:ital,wght@0,400;0,500;0,600;1,400&family=Red+Hat+Mono:wght@400;500&family=Lora:wght@400;500&family=Nunito:wght@400;600&family=Caveat:wght@400;600&family=Patrick+Hand&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" id="gfont" media="print" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=Lora:wght@400;500&family=Nunito:wght@400;600&family=Caveat:wght@400;600&family=Patrick+Hand&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: a spiral-bound paper planner on a desk. Wide screens show two facing pages joined by a spiral, tablets stack the pages, phones show one column of days. Month tabs run down the right edge like the paper agenda. */
+/* Stile «Inchiostro»: un'agenda aperta su una scrivania chiara. Carta bianca, numeri in Bodoni (carattere italiano),
+   scrittura in blu stilografica, evidenziatore giallo sul giorno di oggi e un segnalibro rosso.
+   Sul computer e sull'iPad in orizzontale le due pagine si aprono come un libro; sul telefono i giorni scorrono in colonna. */
 :root{
-  --desk:#E5E4EB; --paper:#FCFBF8; --ink:#25232C; --muted:#6B6777; --rule:#D9D6E2;
-  --accent:#5545A6; --on-accent:#FFFFFF; --holiday:#B23C34; --sage:#6E9F63;
-  --chip:#EEECF4; --overlay:rgba(24,20,40,.36); --bday:#B8336A;
-  --shadow:0 1px 2px rgba(35,28,70,.07),0 10px 28px rgba(35,28,70,.10);
-  --f-display:'Red Hat Display',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --f-text:'Red Hat Text',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --f-mono:'Red Hat Mono',ui-monospace,Menlo,Consolas,monospace;
+  --desk:#E8EBF1; --paper:#FFFFFF; --ink:#161A2B; --muted:#666D85; --rule:#DCE1EB;
+  --accent:#1F3A93; --on-accent:#FFFFFF; --holiday:#C4122F; --sage:#2E8B57;
+  --chip:#EEF1F7; --overlay:rgba(16,20,40,.38); --bday:#B0285A;
+  --hl:#FFE14D; --hl-ink:#161A2B;
+  --shadow:0 1px 2px rgba(22,26,43,.06),0 12px 32px rgba(22,26,43,.10);
+  --f-display:'Bodoni Moda','Bodoni 72',Didot,Georgia,serif;
+  --f-text:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-code:ui-monospace,Menlo,Consolas,monospace;
   --bar-h:58px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --desk:#121117; --paper:#1C1B22; --ink:#E8E6EF; --muted:#A29EB1; --rule:#33303D;
-  --accent:#A797F4; --on-accent:#17132B; --holiday:#F08B80; --sage:#7FB574;
-  --chip:#26242E; --overlay:rgba(0,0,0,.55); --bday:#F38BB4;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35); color-scheme:dark}}
+  --desk:#0D1120; --paper:#161B2D; --ink:#E9ECF6; --muted:#9AA2BE; --rule:#2A3150;
+  --accent:#93A9FF; --on-accent:#0D1120; --holiday:#FF6F82; --sage:#5FC08A;
+  --chip:#20263F; --overlay:rgba(0,0,0,.58); --bday:#FF85AE;
+  --hl:#7C6A10; --hl-ink:#FFF7CF;
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 12px 32px rgba(0,0,0,.38); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --desk:#121117; --paper:#1C1B22; --ink:#E8E6EF; --muted:#A29EB1; --rule:#33303D;
-  --accent:#A797F4; --on-accent:#17132B; --holiday:#F08B80; --sage:#7FB574;
-  --chip:#26242E; --overlay:rgba(0,0,0,.55); --bday:#F38BB4;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35); color-scheme:dark}
+  --desk:#0D1120; --paper:#161B2D; --ink:#E9ECF6; --muted:#9AA2BE; --rule:#2A3150;
+  --accent:#93A9FF; --on-accent:#0D1120; --holiday:#FF6F82; --sage:#5FC08A;
+  --chip:#20263F; --overlay:rgba(0,0,0,.58); --bday:#FF85AE;
+  --hl:#7C6A10; --hl-ink:#FFF7CF;
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 12px 32px rgba(0,0,0,.38); color-scheme:dark}
 
 *{box-sizing:border-box}
 html,body{min-height:100%}
@@ -127,7 +134,7 @@ main{padding-block:18px 64px;padding-left:max(16px,env(safe-area-inset-left,0px)
 .spread{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 .pg{background:var(--wp);color:var(--wi);border-radius:12px;box-shadow:var(--shadow);padding:18px 18px 22px;min-width:0;position:relative;font-family:var(--wff);font-size:calc(15px * var(--wfs))}
 .spine{display:none}
-@container sheet (min-width:1180px){
+@container sheet (min-width:1040px){
   .spread.two{grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);grid-template-rows:auto auto;gap:0}
   .spread.two .spine{display:block;background:var(--wp);position:relative;box-shadow:var(--shadow);
     background-image:linear-gradient(to right,color-mix(in srgb,var(--wi) 10%,transparent),transparent 30%,transparent 70%,color-mix(in srgb,var(--wi) 10%,transparent)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='34'%3E%3Cellipse cx='13' cy='17' rx='11' ry='5.2' fill='none' stroke='%23908da0' stroke-width='2.6'/%3E%3Cellipse cx='13' cy='15.6' rx='10' ry='3.6' fill='none' stroke='%23d8d6e0' stroke-width='1' opacity='.7'/%3E%3C/svg%3E");
@@ -515,6 +522,218 @@ main{padding-block:18px 64px;padding-left:max(16px,env(safe-area-inset-left,0px)
   .row textarea,.night textarea,.ac input,.mrow textarea,.fld .fval,.fld .flab,.anote,.tpk select,.fin,.mvdate,.lsearch,.secrow select,.planin,.cidin,.bdn,.bdy,.bddate select,.pnotes textarea,.nhead input,.owner input,.jump input{font-size:max(16px,1em)}
   .del{opacity:.7}
 }
+
+/* ================= Inchiostro ================= */
+body{font-variant-numeric:tabular-nums}
+.cidin,.copybox,.mono{font-family:var(--f-code)}
+/* barra in alto */
+.bar{background:color-mix(in srgb,var(--desk) 90%,transparent)}
+.brand-t{font:500 12px/1 var(--f-text);letter-spacing:0;text-transform:none;color:var(--muted)}
+.brand-n{font:500 23px/1.08 var(--f-display);letter-spacing:-.01em;max-width:260px}
+.ptitle{font:600 15px/1.2 var(--f-text)}
+.btn{border-radius:11px;font-weight:600}
+.btn.primary{box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 28%,transparent)}
+.btn .dot,.ib .dot{position:absolute;top:2px;right:2px;width:11px;height:11px;border-radius:50%;background:var(--holiday);border:2px solid var(--desk)}
+#bMore{position:relative}
+/* titoli e etichette: niente maiuscolo spaziato, carattere Bodoni per i titoli */
+.phead h1{font:500 clamp(34px,3.3vw,46px)/1 var(--f-display);letter-spacing:-.018em}
+.week .pg:last-child>.phead{flex-wrap:nowrap;align-items:flex-start}
+.week .pg:last-child>.phead h1{font-size:clamp(26px,2.4vw,34px);white-space:nowrap;margin-top:14px}
+@media (min-width:761px){#moreDot{display:none!important}}
+.tpk,.tpk select{font-variant-numeric:tabular-nums}
+.tpk select{width:auto;text-align-last:left;padding:1px 0}
+.tpk select:first-child{text-align-last:right}
+.phead .sub{font:400 13.5px/1.35 var(--f-text);letter-spacing:0;color:var(--wmuted);margin-top:7px}
+.lbl{font:600 12px/1.25 var(--f-text);letter-spacing:0;text-transform:none;color:var(--wlbl,var(--wmuted))}
+.sec>.lbl .cnt{font:500 11.5px var(--f-text);color:var(--wmuted)}
+.hlabel{font:500 13px/1.3 var(--f-text);letter-spacing:0;text-transform:none;padding:7px 0 0}
+.seg{border-radius:11px}
+.seg button{font:500 13.5px var(--f-text)}
+.seg button.on{font-weight:600;color:var(--accent)}
+.tbtn{border-radius:10px}
+/* il foglio */
+.wsheet{--wband:transparent;--wband-ink:var(--accent);--wtint:color-mix(in srgb,var(--accent) 9%,var(--wp));--wsage:color-mix(in srgb,var(--accent) 5%,var(--wp));
+  --wl:color-mix(in srgb,var(--wi) 13%,transparent);--wmuted:color-mix(in srgb,var(--wi) 60%,var(--wp))}
+.pg{border-radius:10px}
+.strip button.on{background:var(--wtint)}
+.ltag{background:var(--wtint)}
+.grp h2{border-bottom-color:var(--wi)}
+/* intestazione del giorno: numero in Bodoni, oggi con l'evidenziatore */
+.dh{background:var(--wband);padding:2px 0 7px;border-radius:0;border-bottom:1.5px solid color-mix(in srgb,var(--wi) 85%,transparent);gap:10px;font-family:var(--f-text)}
+.dh:hover{box-shadow:none}
+.dh:hover .n{color:var(--accent)}
+.dh .n{font:500 38px/1.02 var(--f-display);letter-spacing:-.02em;padding:0 4px;margin-left:-4px}
+.dh .w{font:500 15px/1.1 var(--f-text);color:var(--whd,var(--wi))}
+.dh .y{font:400 11.5px var(--f-text);color:var(--wmuted)}
+.day.today .dh{background:var(--wband);color:var(--whd,var(--wi))}
+.day.today .dh .w{color:var(--whd,var(--wi));opacity:1}
+.day.today .dh .y{color:var(--wmuted);opacity:1}
+.hlt,.day.today .dh .n{color:var(--hl-ink);background:linear-gradient(100deg,transparent 2%,var(--hl) 7%,var(--hl) 93%,transparent 98%) 0 72%/100% 54% no-repeat}
+.day.hol .dh .n,.day.sun .dh .n{color:var(--holiday)}
+.day.bd .dh{box-shadow:none}
+.day{padding-top:12px;padding-bottom:16px}
+.sec{margin-top:13px}
+.tpk{font:600 13.5px var(--f-text);color:var(--wtime,var(--accent))}
+.num{font:500 12.5px var(--f-text)}
+.ck{border-radius:50%;border-color:color-mix(in srgb,var(--accent) 65%,var(--wi))}
+.ck:checked{background:var(--accent);border-color:var(--accent)}
+.add{font:500 13.5px var(--f-text)}
+.planline{background:var(--wtint)}
+.bday{font:600 13px/1.25 var(--f-text);background:color-mix(in srgb,var(--bday) 10%,var(--wp))}
+/* mini calendari */
+.mc h5{font:600 12px var(--f-text);letter-spacing:0;text-transform:none;color:var(--wmuted);margin-bottom:4px}
+.mc .g{grid-template-columns:repeat(7,16px)}
+.mc .g span,.mc .g button{font:500 9.5px/15px var(--f-text);height:15px}
+.mc .g .in{box-shadow:inset 0 0 0 1.3px var(--accent)}
+.mc .g .td{background:var(--hl);color:var(--hl-ink);box-shadow:none}
+/* le due pagine: al posto della spirale, la piega del libro e il segnalibro */
+.ribbon{display:block;position:absolute;width:15px;background:var(--holiday);clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);pointer-events:none;z-index:2}
+.ribbon.mob{display:none}
+@container sheet (min-width:1040px){
+  .spread.two .spine{background:var(--wp);background-image:linear-gradient(to right,color-mix(in srgb,var(--wi) 2%,transparent),color-mix(in srgb,var(--wi) 13%,transparent) 50%,color-mix(in srgb,var(--wi) 2%,transparent));box-shadow:0 1px 2px rgba(22,26,43,.06),0 12px 32px rgba(22,26,43,.10)}
+  .spread.two .spine .ribbon{left:5px;top:-7px;height:132px}
+  .spread.two>.pg:first-child{border-radius:10px 2px 2px 10px}
+  .spread.two>.pg:last-child{border-radius:2px 10px 10px 2px}
+}
+@container sheet (max-width:1039px){
+  .ribbon.mob{display:block;right:20px;top:-1px;height:64px}
+  .spread>.pg:first-child>.phead{padding-right:34px}
+}
+/* striscia dei giorni (telefono) */
+.wstrip{display:none}
+@container sheet (max-width:659px){
+  .wstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:6px -6px 4px;text-align:center}
+  .wstrip button{border:0;background:transparent;padding:4px 0 6px;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--wi);border-radius:10px}
+  .wstrip button:hover{background:var(--wtint)}
+  .wstrip small{font:500 11.5px var(--f-text);color:var(--wmuted)}
+  .wstrip b{font:500 25px/1.2 var(--f-display);padding:0 5px}
+  .wstrip .hol b{color:var(--holiday)}
+  .wstrip i{width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:0}
+  .wstrip i.y{opacity:.8}
+  /* giorni: numero a sinistra, contenuto a destra */
+  .day{display:grid;grid-template-columns:58px minmax(0,1fr);column-gap:10px;padding:14px 0 18px}
+  .day>.dh{grid-column:1;align-self:start;display:flex;flex-direction:column;align-items:flex-start;gap:3px;border:0;padding:0;position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--bar-h) + 8px)}
+  .day>.dh .n{font-size:42px;line-height:.95}
+  .day>.dh .w{font-size:12.5px;color:var(--wmuted)}
+  .day.today>.dh .w{color:var(--wi);font-weight:600}
+  .day.hol>.dh .w,.day.sun>.dh .w{color:var(--holiday)}
+  .week .phead .tools{display:none}
+  .dayview .phead .tools .tbtn{display:none}
+  .day>.dh .y{display:none}
+  .day>.dc{grid-column:2;min-width:0}
+  .dc>.hlabel{padding-top:2px}
+  .dc>:first-child.sec{margin-top:2px}
+}
+/* giorno ingrandito */
+.dvnum{font:500 92px/.86 var(--f-display);letter-spacing:-.03em;padding:0 6px;margin-left:-6px}
+.dvname{font:500 32px/1.1 var(--f-display)}
+.dvmeta{font:400 13.5px/1.4 var(--f-text)}
+.strip button{border-radius:11px}
+.strip button b{font:500 21px/1.15 var(--f-display);padding:0 4px}
+.strip button span{font:500 11px var(--f-text);letter-spacing:0}
+.strip button.td b{color:var(--hl-ink);background:linear-gradient(100deg,transparent 2%,var(--hl) 7%,var(--hl) 93%,transparent 98%) 0 72%/100% 56% no-repeat}
+/* planning annuale e mensile */
+.mcol h3{padding:4px 6px 7px;font:500 18px var(--f-display);letter-spacing:0;text-transform:none}
+.ac .an{font:500 11.5px var(--f-text)}
+.ac.td{box-shadow:none;background:color-mix(in srgb,var(--hl) 60%,var(--wp))}
+.mrow .dn{font:500 27px/1.05 var(--f-display)}
+.mrow .dw{font:500 13.5px/1.3 var(--f-text)}
+.mrow .dw small{font:500 11.5px/1.3 var(--f-text);letter-spacing:0;text-transform:none}
+.mrow .dw em{font:400 11.5px var(--f-text)}
+.mrow.td{box-shadow:none;background:color-mix(in srgb,var(--hl) 42%,var(--wp))}
+/* dati personali, compleanni, elenchi */
+.owner input{font:500 clamp(30px,4.5vw,46px)/1.1 var(--f-display)}
+.grp h2{font:500 24px/1.2 var(--f-display);letter-spacing:0;text-transform:none;color:var(--wi);padding-bottom:7px}
+.fld label,.fld .flab{font:500 13px/1.3 var(--f-text)}
+.bdm,.lm{font:500 23px/1.2 var(--f-display);letter-spacing:0;text-transform:none;color:var(--wi);margin-top:22px}
+.bdy{font:500 13px var(--f-text)}
+.bdsoon{font:600 11.5px var(--f-text)}
+.ldate b{font:500 24px/1 var(--f-display)}
+.ldate span{font:500 12px var(--f-text);letter-spacing:0;text-transform:none}
+.ldate.now b{color:var(--hl-ink);background:linear-gradient(100deg,transparent 2%,var(--hl) 7%,var(--hl) 93%,transparent 98%) 0 72%/100% 56% no-repeat;padding:0 3px;margin-left:-3px}
+.ldate.now span{color:var(--wi)}
+.ltime{font:600 13.5px var(--f-text);color:var(--wtime,var(--accent))}
+.ltag{font:600 11px var(--f-text);letter-spacing:0;text-transform:none;color:var(--accent)}
+.wpre,.wname{font-family:var(--f-display);font-weight:500}
+/* pagine appunti */
+.nhead input{font:500 26px var(--f-display)}
+.nhead .sub{font:400 12.5px var(--f-text)}
+/* linguette a destra */
+.rail{gap:4px}
+.rail button{background:var(--paper);color:var(--ink);font:500 12.5px/1 var(--f-text);letter-spacing:0;text-transform:capitalize;border:1px solid var(--rule);border-right:0;box-shadow:none;padding:9px 0 9px 4px}
+.rail button:hover{background:color-mix(in srgb,var(--accent) 8%,var(--paper))}
+.rail button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.rail .ry b{font:600 13px var(--f-text)}
+.rail .ry button{border:0}
+/* indice, finestre, menu */
+.dhead h2{font:500 27px var(--f-display)}
+.dmonth{font:600 12px var(--f-text);letter-spacing:0;text-transform:none}
+.ditem small{font:400 12px var(--f-text)}
+.modal{border-radius:18px}
+.modal h2{font:500 27px/1.15 var(--f-display);letter-spacing:-.01em}
+.menu{border-radius:14px}
+.stepper output{font:600 14px var(--f-text)}
+.wnotes{border-radius:12px}
+/* barra in basso e pulsante + (telefono e iPad) */
+.tabbar,.fab{display:none}
+@media (max-width:1099px){
+  .fab{display:grid;place-items:center;position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:36;width:58px;height:58px;border-radius:50%;border:0;background:var(--accent);color:var(--on-accent);box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 36%,transparent)}
+  .fab .ic{width:27px;height:27px;stroke-width:2.1}
+  body.noting .fab{display:none}
+}
+@media (max-width:760px){
+  body{background:var(--paper)}
+  .bar{background:color-mix(in srgb,var(--paper) 92%,transparent)}
+  .bar-in{flex-wrap:nowrap;gap:2px;padding-block:5px}
+  .nav{order:1;flex:1 1 auto}
+  .acts{order:2;flex:none;gap:0;justify-content:flex-end}
+  #bToday,#bStyle,#bSave{display:none}
+  button.sync{padding:6px 7px}
+  .ptitle{font-size:14.5px;padding-inline:2px}
+  main{padding:0 0 calc(92px + env(safe-area-inset-bottom,0px))}
+  .pg{border-radius:0;box-shadow:none;padding:16px max(18px,env(safe-area-inset-left,0px)) 18px max(18px,env(safe-area-inset-right,0px))}
+  .spread{gap:0}
+  .week .spread>.pg:last-child>.phead{display:none}
+  .week .spread>.pg:last-child{padding-top:0}
+  .wnotes{margin:10px 14px 0}
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:35;display:flex;padding:6px max(6px,env(safe-area-inset-left,0px)) calc(5px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-right,0px));background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--rule)}
+  .tabbar button{flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;font:500 11px var(--f-text);color:var(--muted);padding:4px 0 2px}
+  .tabbar .ic{width:25px;height:25px;stroke-width:1.7}
+  .tabbar button.on{color:var(--accent);font-weight:600}
+  .fab{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+  .toast{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+  .ntools{top:calc(env(safe-area-inset-top,0px) + var(--bar-h) + 4px)}
+}
+/* aggiunta veloce */
+.qtype{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
+.qtype button{border:1px solid var(--rule);background:var(--paper);border-radius:999px;padding:8px 14px;font:500 14px var(--f-text);color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.qtype button .ic{width:17px;height:17px}
+.qtype button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.qrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.qrow .fin{flex:1 1 150px}
+.qtext{font-size:17px}
+
+/* promemoria */
+.rbell{border:0;background:transparent;color:var(--accent);padding:0 0 0 3px;display:inline-grid;place-items:center;vertical-align:-2px;cursor:pointer}
+.rbell .ic{width:14px;height:14px}
+.tcell{min-width:0}
+.rchip{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:999px;background:var(--wtint);color:var(--accent);font:600 12px var(--f-text);padding:2px 8px 2px 6px;margin:0 0 6px;cursor:pointer}
+.rchip .ic{width:13px;height:13px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.qrow>.ic{width:20px;height:20px;color:var(--accent)}
+.nth{font:500 21px/1.2 var(--f-display);margin:18px 0 6px}
+.ntdev p{margin:6px 0}
+.ntlist{display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.ntrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;font:500 14.5px var(--f-text)}
+.ntrow+.ntrow{border-top:1px solid var(--rule)}
+.ntrow>span{flex:1 1 140px}
+.ntsel{flex:0 1 190px;height:38px}
+.tg{-webkit-appearance:none;appearance:none;width:40px;height:24px;border-radius:12px;background:var(--rule);position:relative;flex:none;cursor:pointer;transition:background .15s;margin:0}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.tg:checked{background:var(--accent)}
+.tg:checked::after{transform:translateX(16px)}
+.ntrow .tpk{font-size:16px;color:var(--ink)}
+.ntrow .tpk select{border:1px solid var(--rule);border-radius:8px;padding:5px 4px;width:3.4ch;text-align-last:center}
 </style>
 </head>
 <body>
@@ -541,6 +760,13 @@ main{padding-block:18px 64px;padding-left:max(16px,env(safe-area-inset-left,0px)
 <nav class="rail" id="rail" aria-label="Linguette dell'agenda"></nav>
 <div class="sbanner" id="sbanner" role="status" hidden><i></i><span id="sbMsg"></span><button type="button" class="btn primary" id="sbBtn"></button><button type="button" class="ib" id="sbX" aria-label="Nascondi"></button></div>
 <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button type="button" id="toastBtn" hidden></button></div>
+<nav class="tabbar" id="tabbar" aria-label="Sezioni dell'agenda">
+  <button type="button" data-tab="week" id="tWeek"><span>Settimana</span></button>
+  <button type="button" data-tab="year" id="tYear"><span>Anno</span></button>
+  <button type="button" data-tab="list" id="tList"><span>Elenchi</span></button>
+  <button type="button" data-tab="index" id="tIndex"><span>Indice</span></button>
+</nav>
+<button type="button" class="fab" id="fab" aria-label="Aggiungi appuntamento, cosa da fare o nota" title="Aggiungi"></button>
 <input type="file" id="fileIn" accept=".json,application/json,text/plain" hidden>
 
 <script>
@@ -564,6 +790,13 @@ function h(tag,p,...kids){
 }
 function addKids(el,kids){for(const c of kids){if(c==null||c===false) continue; if(Array.isArray(c)) addKids(el,c); else el.append(c instanceof Node?c:document.createTextNode(String(c)));}}
 const IC={
+  cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  yr:'<rect x="3.5" y="4" width="17" height="16.5" rx="2.5"/><path d="M7.5 9h2M11 9h2M14.5 9h2M7.5 12.5h2M11 12.5h2M14.5 12.5h2M7.5 16h2M11 16h2"/>',
+  book:'<path d="M5 4.5h10.5a3 3 0 013 3v12H8a3 3 0 01-3-3z"/><path d="M5 16.5a3 3 0 013-3h10.5M9 8h6"/>',
+  bell:'<path d="M6.5 16.5V11a5.5 5.5 0 0111 0v5.5l1.5 2H5z"/><path d="M10 20.5a2 2 0 004 0"/>',
+  belloff:'<path d="M6.5 16.5V11a5.5 5.5 0 018.6-4.5M17.5 10.5v6l1.5 2H8M10 20.5a2 2 0 004 0M4 4l16 16"/>',
+  note:'<path d="M6 3.5h8.5l4 4v13H6z"/><path d="M14 3.5V8h4.5M9 12h6.5M9 15.5h6.5"/>',
+  todo:'<circle cx="6.5" cy="7" r="2.2"/><circle cx="6.5" cy="16.5" r="2.2"/><path d="M11 7h9M11 16.5h9"/>',
   menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
   left:'<path d="M15 5l-7 7 7 7"/>', right:'<path d="M9 5l7 7-7 7"/>',
   more:'<circle cx="5" cy="12" r="1.6" class="f"/><circle cx="12" cy="12" r="1.6" class="f"/><circle cx="19" cy="12" r="1.6" class="f"/>',
@@ -633,7 +866,8 @@ function dayInfo(k){const arr=specials(Y(k)).get(k)||[]; const wd=dow(k); return
 
 /* ================= style options ================= */
 const FONTS={
-  rh:{label:'Moderno',css:"'Red Hat Text',system-ui,-apple-system,sans-serif",s:1},
+  rh:{label:'Moderno',css:"'Instrument Sans',system-ui,-apple-system,sans-serif",s:1},
+  bodoni:{label:'Elegante',css:"'Bodoni Moda','Bodoni 72',Didot,Georgia,serif",s:1.06},
   lora:{label:'Classico',css:"'Lora',Georgia,'Times New Roman',serif",s:1},
   nunito:{label:'Morbido',css:"'Nunito',system-ui,-apple-system,sans-serif",s:1},
   caveat:{label:'Corsivo',css:"'Caveat','Segoe Print','Bradley Hand',cursive",s:1.28},
@@ -720,6 +954,7 @@ function M(){let b=S.docs.meta; if(!b||b.del||!b.d){b=S.docs.meta={u:0,d:default
   const d=b.d; d.profile=d.profile||defaultProfile(); d.annual=d.annual||{}; d.annualHead=d.annualHead||{}; d.years=Array.isArray(d.years)&&d.years.length?d.years:[2026,2027];
   d.settings=d.settings||{}; d.settings.weekStyle=Object.assign({},DEF_WSTYLE,d.settings.weekStyle||{}); d.settings.noteStyle=Object.assign({},DEF_NSTYLE,d.settings.noteStyle||{});
   for(const k of ['yearStyle','monthStyle','infoStyle','bdayStyle']) d.settings[k]=Object.assign({},DEF_TSTYLE,d.settings[k]||{});
+  d.settings.notify=Object.assign({appt:true,apptMin:15,todo:true,bday:true,bdayTime:'08:00',morning:true,morningTime:'07:30'},d.settings.notify||{});
   d.bdays=Array.isArray(d.bdays)?d.bdays:[]; return d;}
 function hasLocalData(){for(const k in S.docs){const b=S.docs[k]; if(!b.del&&(b.u||0)>1) return true;} return false;}
 function bdaysOn(k){const L=M().bdays; if(!L.length) return []; const mo=Mo(k)+1, dd=Dd(k), leap=diy(Y(k))===366;
@@ -753,8 +988,9 @@ function createNote(g){const list=notesIn(g); const last=list[list.length-1]; co
 let localT=null;
 function touch(k){const b=S.docs[k]; if(!b) return; b.u=Math.max(Date.now(),(b.u||0)+1); dirty.add(k); changed();}
 function changed(){persistSoon(); flushSoon(); updateSaveDot(); driveTouched(); scTouched();}
-const touchDay=dk=>{const d=D(dk,false); if(d) d.u=Date.now(); touch('w_'+mondayOf(dk));};
-function touchMeta(sec){const m=M(); m.ts=m.ts||{}; m.ts[sec]=Date.now(); touch('meta');}
+/* l'orario di una modifica è sempre dopo l'ultima versione vista: così conta anche se l'orologio di un dispositivo è indietro */
+const touchDay=dk=>{const d=D(dk,false); if(d) d.u=Math.max(Date.now(),(d.u||0)+1); touch('w_'+mondayOf(dk));};
+function touchMeta(sec){const m=M(); m.ts=m.ts||{}; m.ts[sec]=Math.max(Date.now(),(m.ts[sec]||0)+1); touch('meta');}
 
 /* ================= local storage (IndexedDB) ================= */
 const IDB=(()=>{let dbp=null;
@@ -838,7 +1074,7 @@ setInterval(()=>{if(document.visibilityState==='visible'&&!dirty.size) pull();},
 
 /* ================= file: save & open ================= */
 function unsaved(){const fs=M().fileSavedAt||0; for(const k in S.docs){const b=S.docs[k]; if((b.u||0)>1&&(b.u||0)>fs) return true;} return false;}
-function updateSaveDot(){const d=$('#saveDot'); if(d) d.hidden=!unsaved()||(DRIVE_OK&&!!DRV.on)||!!SC.on; const b=$('#bSave'); if(b) b.title=unsaved()?'Ci sono modifiche non ancora salvate nel file':'Ultimo file salvato: '+fmtDT(M().fileSavedAt);}
+function updateSaveDot(){const d=$('#saveDot'); const need=unsaved()&&!(DRIVE_OK&&!!DRV.on)&&!SC.on; if(d) d.hidden=!need; const md=$('#moreDot'); if(md) md.hidden=!need; const b=$('#bSave'); if(b) b.title=unsaved()?'Ci sono modifiche non ancora salvate nel file':'Ultimo file salvato: '+fmtDT(M().fileSavedAt);}
 async function saveFile(){
   const now=Date.now(); const docs={}; for(const k in S.docs){const b=S.docs[k]; if(!b.del&&(b.u||0)>0) docs[k]=b;} if(S.docs.meta) docs.meta=S.docs.meta;
   const data=JSON.stringify({format:'agenda-settimanale',version:1,savedAt:now,docs});
@@ -1044,7 +1280,7 @@ async function scSync(force){
       if(!SC.dirty) break;
       try{const p=await scCall({op:'put',base:SC.ver||'',data:drvBody()}); SC.ver=p.version||''; if((SC.edits||0)===stamp) SC.dirty=false; scSave(); if(SC.dirty) scSoon(2500); break;}
       catch(e){if(e&&e.conflict){SC.ver='?'; continue;} throw e;}}
-    SC.lastSync=Date.now(); SC.err=''; SC.errMsg=''; scFails=0; scSave(); setSync('script'); hideBanner('s'); updateSaveDot();
+    SC.lastSync=Date.now(); SC.err=''; SC.errMsg=''; scFails=0; scSave(); setSync('script'); hideBanner('s'); updateSaveDot(); setTimeout(()=>pushAlerts().catch(()=>{}),50);
   }catch(e){e=e||{}; scFails++; const fix=!!(e.key||e.nf||e.access);
     SC.err=fix?'setup':e.net?'net':'script'; SC.errMsg=scErrText(e); scSave();
     setSync(fix?'skey':navigator.onLine===false?'soff':'serror');
@@ -1056,6 +1292,124 @@ let sbKind='';
 function showBanner(kind,msg,label,fn){sbKind=kind; $('#sbMsg').textContent=msg; const b=$('#sbBtn'); b.textContent=label; b.onclick=()=>fn(); $('#sbanner').hidden=false;}
 function hideBanner(kind){if(!kind||sbKind===kind){$('#sbanner').hidden=true; sbKind='';}}
 function scCode(){return SC.url+'#'+SC.key;}
+/* ================= promemoria e notifiche =================
+   L'agenda calcola qui i promemoria dei prossimi giorni e li manda al tuo script Google,
+   che ogni minuto invia le notifiche ai dispositivi iscritti (anche ad agenda chiusa). */
+const REM_OPTS=[['def','Come sempre'],[0,'All\'ora esatta'],[5,'5 minuti prima'],[10,'10 minuti prima'],[15,'15 minuti prima'],[30,'30 minuti prima'],[60,'1 ora prima'],[120,'2 ore prima'],[1440,'Il giorno prima'],[-1,'Nessun promemoria']];
+function remLabel(r){if(r==null) return 'come sempre'; if(r<0) return 'nessun promemoria'; if(r===0) return 'all\'ora esatta'; if(r===1440) return 'il giorno prima'; if(r>=60&&r%60===0) return (r===60?'1 ora':r/60+' ore')+' prima'; return r+' minuti prima';}
+const NT=(()=>{let o={}; try{o=JSON.parse(localStorage.getItem('agenda-notify')||'{}')||{};}catch(e){} return o;})();
+function ntSave(){try{localStorage.setItem('agenda-notify',JSON.stringify(NT));}catch(e){}}
+const firstLine=x=>String(x||'').trim().split('\n')[0].replace(/^\s*(\d+[.)]|[-•–☐☑])\s+/,'').slice(0,80);
+function whenText(t,r,dk){if(r===1440) return 'Domani alle '+t; const p=r===0?'Adesso, alle ':'Alle '; return p+t+(r>0?', tra '+(r>=60&&r%60===0?(r===60?'un\'ora':r/60+' ore'):r+' minuti'):'');}
+function buildAlerts(){const st=M().settings.notify; const out=[]; const now=Date.now(); const t0=today();
+  for(let i=-1;i<36;i++){const dk=addDays(t0,i); if(dk<START) continue; const d=D(dk,false); const p=parse(dk);
+    const at=(hm,minus)=>{const m=/^(\d\d):(\d\d)$/.exec(hm||''); if(!m) return NaN; return new Date(p.getFullYear(),p.getMonth(),p.getDate(),+m[1],+m[2],0,0).getTime()-(minus||0)*60000;};
+    const add=(id,T,t,b)=>{if(T>=now-60000) out.push({id:id+':'+T.toString(36),at:T,t:t.slice(0,80),b:b.slice(0,220),d:dk});};
+    const appts=d?sortAppts(d.a.slice()).filter(a=>!a.k&&(a.x||'').trim()):[];
+    const todos=d?d.c.filter(c=>!c.k&&(c.x||'').trim()):[];
+    if(st.appt) appts.forEach(a=>{if(!/^\d\d:\d\d$/.test(a.t||'')) return; const r=a.r==null?+st.apptMin:+a.r; if(r<0) return; const T=at(a.t,r); if(isNaN(T)) return; add('a'+a.id,T,firstLine(a.x)||'Appuntamento',whenText(a.t,r,dk));});
+    if(st.todo) todos.forEach(c=>{if(!c.rt) return; const T=at(c.rt,0); if(isNaN(T)) return; add('c'+c.id,T,'Da fare',firstLine(c.x));});
+    const bl=bdaysOn(dk);
+    if(st.bday) bl.forEach(b=>{const T=at(st.bdayTime,0); if(isNaN(T)) return; add('b'+(b.id||b.n),T,bdayText(b,Y(dk)).replace(' · ',', '),'Oggi. Ricordati di fare gli auguri.');});
+    if(st.morning){const T=at(st.morningTime,0); const plan=(M().annual[dk]||'').trim(); const parts=[];
+      if(appts.length) parts.push((appts.length===1?'1 appuntamento: ':appts.length+' appuntamenti: ')+appts.slice(0,3).map(a=>(a.t?a.t+' ':'')+firstLine(a.x)).join(', ')+(appts.length>3?'…':''));
+      if(todos.length) parts.push(todos.length===1?'1 cosa da fare':todos.length+' cose da fare');
+      if(bl.length) parts.push(bl.map(b=>bdayText(b,Y(dk)).replace(' · ',', ')).join(', '));
+      if(plan) parts.push('Planning: '+firstLine(plan));
+      if(parts.length&&!isNaN(T)) add('m',T,'Oggi, '+GIORNI[dow(dk)].toLowerCase()+' '+Dd(dk)+' '+MESI[Mo(dk)].toLowerCase(),parts.join('. ')+'.');}}
+  out.sort((x,y)=>x.at-y.at); return out.slice(0,400);}
+function strHash(t){let h1=5381; for(let i=0;i<t.length;i++) h1=((h1<<5)+h1+t.charCodeAt(i))|0; return (h1>>>0).toString(36)+t.length;}
+let alBusy=false;
+async function pushAlerts(force){if(!SC.on||!STANDALONE||alBusy) return; const st=M().settings.notify; if(!st.active&&!NT.on) return;
+  if(!force&&SC.alOld&&Date.now()-SC.alOld<12*3600e3) return;
+  const list=buildAlerts(); const hh=strHash(JSON.stringify(list));
+  if(!force&&hh===SC.alHash&&Date.now()-(SC.alAt||0)<6*3600e3) return;
+  alBusy=true;
+  try{const r=await scCall({op:'avvisi',ver:SC.ver||'',list}); if(r.ignorato){SC.alHash=''; scSoon(3000);} else {SC.alHash=hh; SC.alAt=Date.now(); SC.alOld=0;} scSave(); return r;}
+  catch(e){if(e&&e.script&&/richiesta/.test(e.msg||'')){SC.alOld=Date.now(); scSave();} throw e;}
+  finally{alBusy=false;}}
+function pushOK(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;}
+function deviceName(){const u=navigator.userAgent; return /iPhone/.test(u)?'iPhone':(/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':'Computer';}
+function swReady(ms){return Promise.race([navigator.serviceWorker.ready,new Promise((_,rej)=>setTimeout(()=>rej({sw:true}),ms||10000))]);}
+function b64u(s){const p='='.repeat((4-s.length%4)%4); const b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/')); return Uint8Array.from(b,c=>c.charCodeAt(0));}
+function ntErr(e){e=e||{}; if(e.perm) return 'Non hai dato il permesso. Per cambiarlo: sull\'iPhone Impostazioni → Notifiche → Agenda; in Chrome tocca l\'icona a sinistra dell\'indirizzo.';
+  if(e.old||(e.script&&/richiesta/.test(e.msg||''))) return 'Il tuo script Google è della versione precedente: va aggiornato (guida «versione 9», parte 2).';
+  if(e.sw) return 'L\'agenda non è ancora pronta per le notifiche: chiudila, riaprila e riprova.'; return scErrText(e);}
+async function enableNotify(){
+  const perm=await Notification.requestPermission(); if(perm!=='granted') throw {perm:true};
+  let k; try{k=await scCall({op:'pushkey'});}catch(e){if(e&&e.script) throw {old:true}; throw e;}
+  if(!k||!k.key) throw {old:true};
+  const reg=await swReady(15000);
+  let sub=await reg.pushManager.getSubscription();
+  if(sub&&NT.key&&NT.key!==k.key){try{await sub.unsubscribe();}catch(e){} sub=null;}
+  if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(k.key)});
+  await scCall({op:'iscrivi',sub:sub.toJSON(),nome:deviceName()});
+  Object.assign(NT,{on:true,endpoint:sub.endpoint,key:k.key,at:Date.now()}); ntSave(); hideBanner('n');
+  const st=M().settings.notify; if(!st.active){st.active=true; touchMeta('settings');}
+  try{await pushAlerts(true);}catch(e){}
+}
+async function disableNotify(){
+  try{const reg=await swReady(8000); const sub=await reg.pushManager.getSubscription(); if(sub) await sub.unsubscribe();}catch(e){}
+  try{if(NT.endpoint) await scCall({op:'disiscrivi',endpoint:NT.endpoint});}catch(e){}
+  Object.assign(NT,{on:false,endpoint:''}); ntSave();
+}
+async function checkNotify(){if(!NT.on||!SC.on||!pushOK()) return;
+  try{const reg=await swReady(10000); const sub=await reg.pushManager.getSubscription();
+    if(sub&&sub.endpoint===NT.endpoint){if(Date.now()-(NT.at||0)>7*864e5){await scCall({op:'iscrivi',sub:sub.toJSON(),nome:deviceName()}); NT.at=Date.now(); ntSave();} return;}
+    if(Notification.permission!=='granted'){NT.on=false; ntSave(); return;}
+    showBanner('n','Le notifiche su questo dispositivo vanno riattivate.','Riattiva',()=>{hideBanner('n'); enableNotify().then(()=>toast('Notifiche riattivate.')).catch(e=>toast(ntErr(e),null,null,9000));});
+  }catch(e){}}
+function openReminder(kind,dk,item){
+  let close=null; const body=h('div'); const st=M().settings.notify;
+  const done=()=>{touchDay(dk); if(close) close(); rerender();};
+  if(kind==='appt'){
+    body.append(h('p',null,'Quando vuoi l\'avviso per «'+(firstLine(item.x)||'questo appuntamento')+'»'+(item.t?' delle '+item.t:'')+'?'),
+      h('div',{class:'mvquick'},REM_OPTS.map(([v,l])=>{const val=v==='def'?null:v; const on=(item.r==null?null:item.r)===val;
+        return h('button',{type:'button',class:'chip'+(on?' on':''),'aria-pressed':String(on),on:{click:()=>{if(val==null) delete item.r; else item.r=val; done(); toast('Promemoria: '+remLabel(val==null?st.apptMin:val)+'.');}}},v==='def'?'Come sempre ('+remLabel(st.apptMin)+')':l);})));
+    if(!item.t) body.append(h('p',{class:'note-inline'},'Questo appuntamento non ha un orario: il promemoria parte solo se lo scegli.'));
+  } else {
+    let t=item.rt||'';
+    const pick=timePick(t,v=>{t=v;},'rem');
+    body.append(h('p',null,'A che ora vuoi ricordarti di «'+(firstLine(item.x)||'questa cosa da fare')+'»?'),
+      h('div',{class:'mvquick'},['08:00','09:00','12:00','15:00','18:00','21:00'].map(v=>h('button',{type:'button',class:'chip'+(item.rt===v?' on':''),on:{click:()=>{item.rt=v; done(); toast('Promemoria alle '+v+'.');}}},v))),
+      h('div',{class:'qrow'},h('span',{class:'note-inline',style:{margin:'0'}},'Oppure alle'),pick,
+        h('button',{type:'button',class:'btn primary',on:{click:()=>{if(t) item.rt=t; else delete item.rt; done(); toast(t?'Promemoria alle '+t+'.':'Promemoria tolto.');}}},'Salva')),
+      item.rt?h('p',null,h('button',{type:'button',class:'linkb',on:{click:()=>{delete item.rt; done(); toast('Promemoria tolto.');}}},'Togli il promemoria')):null);
+  }
+  if(!NT.on) body.append(h('p',{class:'note-inline'},'Per ricevere gli avvisi su questo dispositivo attiva le notifiche: ',h('button',{type:'button',class:'linkb',on:{click:()=>{if(close) close(); openNotify();}}},'Notifiche…')));
+  close=modal('Promemoria',[body],[]);
+}
+function openNotify(){
+  let close=null; const body=h('div',{class:'ntf'});
+  function row(label,key,extra){const ck=h('input',{type:'checkbox',class:'tg',checked:!!M().settings.notify[key],'aria-label':label,on:{change:()=>{M().settings.notify[key]=ck.checked; touchMeta('settings'); draw();}}});
+    return h('label',{class:'ntrow'},ck,h('span',null,label),extra||null);}
+  function timeSel(key){const pick=timePick(M().settings.notify[key],v=>{if(v){M().settings.notify[key]=v; touchMeta('settings');}},'n'+key); return pick;}
+  function draw(){body.textContent=''; const st=M().settings.notify;
+    const dev=h('div',{class:'ntdev'});
+    if(!SC.on) dev.append(h('p',null,'Le notifiche partono dal tuo script Google: prima collega la sincronizzazione.'),h('div',{class:'mbtns'},h('button',{type:'button',class:'btn primary',on:{click:()=>{close(); openSync();}}},'Sincronizzazione…')));
+    else if(IOS&&!APPMODE) dev.append(h('p',null,'Sull\'iPhone e sull\'iPad le notifiche arrivano all\'agenda aperta dall\'icona nella schermata Home. Aprila da lì e torna qui.'));
+    else if(!pushOK()) dev.append(h('p',null,'Questo browser non può ricevere notifiche. Usa Chrome sul Mac, oppure l\'agenda dall\'icona sull\'iPhone.'));
+    else if(Notification.permission==='denied') dev.append(h('p',null,'Le notifiche sono bloccate per l\'agenda. Sull\'iPhone: Impostazioni → Notifiche → Agenda → Consenti notifiche. In Chrome: tocca l\'icona a sinistra dell\'indirizzo → Notifiche → Consenti.'));
+    else if(NT.on) dev.append(h('p',null,h('b',null,'Attive su questo dispositivo. '),'Arrivano anche con l\'agenda chiusa.'),
+      h('div',{class:'mbtns',style:{justifyContent:'flex-start'}},
+        h('button',{type:'button',class:'btn',on:{click:async()=>{await disableNotify(); draw(); toast('Notifiche disattivate su questo dispositivo.');}}},'Disattiva qui'),
+        h('button',{type:'button',class:'btn primary',on:{click:async e=>{const b=e.currentTarget; b.disabled=true; try{const r=await scCall({op:'prova',endpoint:NT.endpoint}); toast(r.ok?'Notifica di prova inviata: arriva tra pochi secondi.':'La prova non è partita: riattiva le notifiche.',null,null,7000);}catch(x){toast(ntErr(x),null,null,9000);} b.disabled=false;}}},'Invia una prova')));
+    else {const go=h('button',{type:'button',class:'btn primary',id:'ntOn'},icon('bell'),'Attiva le notifiche qui');
+      go.addEventListener('click',()=>{go.disabled=true; go.lastChild.textContent='Attivo…'; enableNotify().then(()=>{draw(); toast('Notifiche attive su questo dispositivo.');}).catch(e=>{go.disabled=false; go.lastChild.textContent='Attiva le notifiche qui'; toast(ntErr(e),null,null,10000);});});
+      dev.append(h('p',null,'Su questo dispositivo le notifiche non sono ancora attive. Il telefono o il browser ti chiederanno il permesso.'),h('div',{class:'mbtns',style:{justifyContent:'flex-start'}},go));}
+    const sel=h('select',{class:'fin ntsel','aria-label':'Avviso per gli appuntamenti'},REM_OPTS.filter(x=>x[0]!=='def'&&x[0]!==-1).map(([v,l])=>h('option',{value:String(v)},l)));
+    sel.value=String(st.apptMin); sel.addEventListener('change',()=>{st.apptMin=+sel.value; touchMeta('settings');});
+    body.append(h('h3',{class:'nth'},'Su questo dispositivo'),dev,
+      h('h3',{class:'nth'},'Che cosa ti ricordo'),
+      h('div',{class:'ntlist'},
+        row('Appuntamenti','appt',sel),
+        row('Cose da fare con un orario di promemoria','todo'),
+        row('Compleanni, alle','bday',timeSel('bdayTime')),
+        row('Riepilogo della giornata, alle','morning',timeSel('morningTime'))),
+      h('p',{class:'note-inline'},'Queste scelte valgono su tutti i tuoi dispositivi. Per un singolo appuntamento o una cosa da fare: tocca ⋯ accanto alla voce → Promemoria.'));}
+  draw(); close=modal('Notifiche',[body],[],null,true);
+}
+
 function openSync(){
   const body=h('div'); let close=null;
   function draw(){body.textContent='';
@@ -1194,7 +1548,7 @@ function pageTitle(r){
     case 'year': return 'Planning annuale '+r.y;
     case 'month': return MESI[r.m]+' '+r.y+' · planning';
     case 'note':{const n=N(r.id); if(!n) return 'Appunti'; const l=notesIn(n.g), i=l.findIndex(x=>x.id===r.id)+1; return (n.title?n.title+' · ':'')+'Appunti '+i+'/'+l.length+(n.g==='front'?'':' · sett. '+isoWeek(n.g));}
-    case 'week': return 'Settimana '+isoWeek(r.w)+' · '+fmtShort(r.w)+' – '+fmtShort(addDays(r.w,6))+' '+Y(addDays(r.w,6));
+    case 'week': {const e=addDays(r.w,6); if(window.innerWidth<=760) return 'Settimana '+isoWeek(r.w)+', '+Dd(r.w)+(Mo(e)!==Mo(r.w)?' '+MESI3[Mo(r.w)]:'')+'–'+Dd(e)+' '+MESI3[Mo(e)]; return 'Settimana '+isoWeek(r.w)+' · '+fmtShort(r.w)+' – '+fmtShort(e)+' '+Y(e);}
     case 'day': return GIORNI[dow(r.d)]+' '+Dd(r.d)+' '+MESI[Mo(r.d)].toLowerCase()+' '+Y(r.d);
     case 'list': return 'Elenchi · '+((LISTS.find(x=>x[0]===r.k)||LISTS[0])[1]);
   }}
@@ -1210,7 +1564,7 @@ function render(dir){
   v.textContent=''; let el;
   switch(cur.t){case 'info': el=renderInfo(); break; case 'bday': el=renderBdays(); break; case 'year': el=renderYear(cur.y); break; case 'month': el=renderMonth(cur.y,cur.m); break;
     case 'note': el=renderNote(cur.id); break; case 'list': el=renderList(cur.k); break; case 'week': el=renderWeek(cur.w); break; case 'day': el=renderDay(cur.d); break;}
-  v.append(el); applyRoot(themeFor(cur)); updateBar(); renderRail(); requestAnimationFrame(()=>v.querySelectorAll('textarea.auto').forEach(autosize));
+  v.append(el); applyRoot(themeFor(cur)); updateBar(); renderRail(); updateTabs(); requestAnimationFrame(()=>v.querySelectorAll('textarea.auto').forEach(autosize));
 }
 function rerender(){const y=window.scrollY; const v=$('#view'); v.classList.remove('turn-n','turn-p','turn-z'); render(0); window.scrollTo(0,y);}
 function autosize(t){t.style.height='auto'; t.style.height=(t.scrollHeight+1)+'px';}
@@ -1262,29 +1616,35 @@ function renderWeek(w){
   sheet.style.setProperty('--sp',(st.spacing*3.78)+'px');
   const [ml,mr]=weekMonths(w); const thu=addDays(w,3); const ty=Y(thu), tm=Mo(thu);
   const pc=patClass(st.pattern);
-  const left=h('div',{class:'pg '+pc},
+  const wy=Y(w), wm=Mo(w);
+  const left=h('div',{class:'pg '+pc},h('i',{class:'ribbon mob','aria-hidden':'true'}),
     h('div',{class:'phead'},
-      h('div',null,h('h1',null,ml),h('div',{class:'sub'},'Settimana '+isoWeek(w)+' · '+fmtShort(w)+' – '+fmtShort(addDays(w,6)))),
+      h('div',null,h('h1',null,ml),h('div',{class:'sub'},'Settimana '+isoWeek(w)+', dal '+Dd(w)+(Mo(addDays(w,6))!==wm?' '+MESI[wm].toLowerCase():'')+' al '+Dd(addDays(w,6))+' '+MESI[Mo(addDays(w,6))].toLowerCase())),
       h('div',{class:'tools'},seg([['week','Settimana'],['day','Giorno'],['list','Elenchi']],'week',v=>{if(v==='list'){go({t:'list',k:'appt'},'z'); return;} if(v==='day'){const t=today(); go({t:'day',d:(t>=w&&t<=addDays(w,6))?t:w},'z');}}),styleBtn(()=>openWeekStyle(w)))),
+    weekStrip(w),
     h('div',{class:'days'},dayCol(addDays(w,0)),dayCol(addDays(w,1)),dayCol(addDays(w,2))));
   const right=h('div',{class:'pg '+pc},
     h('div',{class:'phead'},
       h('div',{class:'mcs'},miniCal(tm===0?ty-1:ty,(tm+11)%12,w),miniCal(ty,tm,w),miniCal(tm===11?ty+1:ty,(tm+1)%12,w)),
       h('h1',{style:{textAlign:'right'}},mr)),
     h('div',{class:'days'},dayCol(addDays(w,3)),dayCol(addDays(w,4)),h('div',{class:'wkend'},dayCol(addDays(w,5)),dayCol(addDays(w,6)))));
-  sheet.append(h('div',{class:'spread two'},left,h('div',{class:'spine','aria-hidden':'true'}),right));
+  sheet.append(h('div',{class:'spread two'},left,h('div',{class:'spine','aria-hidden':'true'},h('i',{class:'ribbon'})),right));
   sheet.append(notesStrip(w));
   return sheet;
 }
+const G3=['lun','mar','mer','gio','ven','sab','dom'];
+function weekStrip(w){const t=today(); return h('div',{class:'wstrip',role:'group','aria-label':'Giorni della settimana'},Array.from({length:7},(_,j)=>{const k=addDays(w,j); const i=dayInfo(k);
+  return h('button',{type:'button',class:(i.hol||i.sun?'hol':''),title:'Apri '+GIORNI[dow(k)].toLowerCase()+' '+Dd(k),on:{click:()=>go({t:'day',d:k},'z')}},h('small',null,G3[j]),h('b',{class:k===t?'hlt':''},Dd(k)),h('i',{class:dayHasContent(k)?'y':''}));}));}
 function dayClasses(dk){const i=dayInfo(dk); return 'day'+(i.hol?' hol':'')+(i.sun?' sun':'')+(dk===today()?' today':'');}
 function dayCol(dk){
   const i=dayInfo(dk); const y=Y(dk), dy=doy(dk);
   const bl=bdaysOn(dk); return h('article',{class:dayClasses(dk)+(bl.length?' bd':''),dataset:{d:dk}},
     h('button',{type:'button',class:'dh',title:'Ingrandisci il giorno',on:{click:()=>go({t:'day',d:dk},'z')}},
       h('span',{class:'n'},Dd(dk)),h('span',{class:'w'},GIORNI[dow(dk)]),h('span',{class:'y'},dy+'-'+(diy(y)-dy))),
+    h('div',{class:'dc'},
     i.label?h('div',{class:'hlabel'+(i.hol?'':' soft')},i.label):null,
     bdayBadges(bl,y),
-    apptSection(dk),todoSection(dk),nightSection(dk));
+    apptSection(dk),todoSection(dk),nightSection(dk)));
 }
 function nextTime(a){let max=-1; for(const x of a){if(/^\d\d:\d\d$/.test(x.t||'')){const m=+x.t.slice(0,2)*60+ +x.t.slice(3); if(m>max) max=m;}} if(max<0) return '09:00'; const n=Math.min(max+60,23*60+30); return pad(Math.floor(n/60))+':'+pad(n%60);}
 function timePick(val,onChange,aid){
@@ -1312,11 +1672,12 @@ function apptRow(dk,a,redraw){
   const li=h('li',{class:'row appt'+(a.k?' done':'')});
   const ck=h('input',{type:'checkbox',class:'ck round',checked:!!a.k,'aria-label':'Segna come fatto',title:'Fatto',on:{change:()=>{a.k=ck.checked; li.classList.toggle('done',a.k); touchDay(dk); redraw();}}});
   const tm=timePick(a.t,v=>{a.t=v; touchDay(dk);},a.id);
+  if(a.r!=null) tm.append(h('button',{type:'button',class:'rbell',title:remLabel(a.r),'aria-label':'Promemoria: '+remLabel(a.r),on:{click:()=>openReminder('appt',dk,a)}},icon(a.r<0?'belloff':'bell')));
   const tx=ta('',a.x,'Appuntamento…',v=>{a.x=v; touchDay(dk);},{dataset:{aid:a.id,f:'x'},'aria-label':'Descrizione appuntamento'});
   const doDel=()=>{const d=D(dk,false); if(!d) return; const i=d.a.indexOf(a); if(i<0) return; d.a.splice(i,1); touchDay(dk); redraw();
     toast('Appuntamento eliminato.','Annulla',()=>{const dd=D(dk,true); dd.a.push(a); sortAppts(dd.a); touchDay(dk); rerender();});};
   const more=h('button',{type:'button',class:'del','aria-label':'Sposta, copia o elimina',title:'Sposta, copia o elimina',on:{click:e=>popMenu(e.currentTarget,[
-    ['move','Sposta in un altro giorno',()=>openMove('appt',dk,a,false)],['copy','Copia in un altro giorno',()=>openMove('appt',dk,a,true)],null,['trash','Elimina',doDel,'danger']])}},icon('more'));
+    ['bell','Promemoria…',()=>openReminder('appt',dk,a)],null,['move','Sposta in un altro giorno',()=>openMove('appt',dk,a,false)],['copy','Copia in un altro giorno',()=>openMove('appt',dk,a,true)],null,['trash','Elimina',doDel,'danger']])}},icon('more'));
   li.append(ck,tm,tx,more); return li;
 }
 function todoSection(dk){
@@ -1329,8 +1690,9 @@ function todoSection(dk){
       tx.addEventListener('keydown',e=>{if(e.defaultPrevented) return; if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault(); add(c);} else if(e.key==='Backspace'&&!tx.value&&arr.length>1){e.preventDefault(); const j=arr.indexOf(c); arr.splice(j,1); touchDay(dk); draw(arr[Math.max(0,j-1)].id);}});
       const doDel=()=>{const j=arr.indexOf(c); if(j<0) return; arr.splice(j,1); touchDay(dk); draw(); toast('Cosa da fare eliminata.','Annulla',()=>{const dd=D(dk,true); dd.c.splice(Math.min(j,dd.c.length),0,c); touchDay(dk); rerender();});};
       const more=h('button',{type:'button',class:'del','aria-label':'Sposta, copia o elimina',title:'Sposta, copia o elimina',on:{click:e=>popMenu(e.currentTarget,[
-        ['move','Sposta in un altro giorno',()=>openMove('todo',dk,c,false)],['copy','Copia in un altro giorno',()=>openMove('todo',dk,c,true)],null,['trash','Elimina',doDel,'danger']])}},icon('more'));
-      li.append(h('span',{class:'lead'},h('span',{class:'num'},(i+1)+'.'),ck),tx,more); ul.append(li);});
+        ['bell','Promemoria…',()=>openReminder('todo',dk,c)],null,['move','Sposta in un altro giorno',()=>openMove('todo',dk,c,false)],['copy','Copia in un altro giorno',()=>openMove('todo',dk,c,true)],null,['trash','Elimina',doDel,'danger']])}},icon('more'));
+      const cell=h('div',{class:'tcell'},tx,c.rt?h('button',{type:'button',class:'rchip',title:'Promemoria alle '+c.rt,on:{click:()=>openReminder('todo',dk,c)}},icon('bell'),c.rt):null);
+      li.append(h('span',{class:'lead'},h('span',{class:'num'},(i+1)+'.'),ck),cell,more); ul.append(li);});
     count();
     if(focusId){const el=ul.querySelector('[data-cid="'+focusId+'"]'); if(el){el.focus(); const L=el.value.length; el.setSelectionRange(L,L);}}
     requestAnimationFrame(()=>ul.querySelectorAll('textarea').forEach(autosize));}
@@ -1363,7 +1725,7 @@ function renderDay(dk){
   const strip=h('div',{class:'strip'}); for(let j=0;j<7;j++){const k=addDays(w,j); strip.append(h('button',{type:'button',class:(k===dk?'on ':'')+(k===today()?'td':''),disabled:k<START,on:{click:()=>go({t:'day',d:k},k<dk?-1:1)}},h('span',null,G1[j]),h('b',null,Dd(k)),h('i',{class:'pip'+(dayHasContent(k)?' y':'')})));}
   const page=h('article',{class:'pg '+patClass(st.pattern)+(i.hol||i.sun?' red':'')},
     h('div',{class:'phead'},
-      h('div',{class:'dvhead'},h('div',{class:'dvnum'},Dd(dk)),h('div',null,h('div',{class:'dvname'},GIORNI[dow(dk)]),h('div',{class:'dvmeta'},MESI[Mo(dk)]+' '+y+' · settimana '+isoWeek(dk)+' · giorno '+dy+', ne mancano '+(diy(y)-dy)))),
+      h('div',{class:'dvhead'},h('div',{class:'dvnum'+(dk===today()?' hlt':'')},Dd(dk)),h('div',null,h('div',{class:'dvname'},GIORNI[dow(dk)]),h('div',{class:'dvmeta'},MESI[Mo(dk)]+' '+y+' · settimana '+isoWeek(dk)+' · giorno '+dy+', ne mancano '+(diy(y)-dy)))),
       h('div',{class:'tools'},seg([['week','Settimana'],['day','Giorno'],['list','Elenchi']],'day',v=>{if(v==='week') go({t:'week',w},'z'); else if(v==='list') go({t:'list',k:'appt'},'z');}),styleBtn(()=>openWeekStyle(w)))),
     i.label?h('div',{class:'hlabel'+(i.hol?'':' soft'),style:{padding:'0 0 8px'}},i.label):null,
     bdayBadges(bdaysOn(dk),y),
@@ -1891,7 +2253,8 @@ function openMore(){
   const m=h('div',{class:'menu',role:'menu',style:{top:(b.bottom+6)+'px',right:Math.max(12,window.innerWidth-b.right)+'px'}});
   const close=()=>{m.remove(); scrim.remove();};
   const item=(ic,label,fn)=>h('button',{type:'button',role:'menuitem',on:{click:()=>{close(); fn();}}},icon(ic),label);
-  m.append(STANDALONE?item('open','Sincronizzazione…',openSync):null,item('open','Apri file…',openFile),item('save','Salva file',saveFile),h('hr'),
+  m.append(item('cal','Vai a oggi',goToday),item('palette','Stile…',()=>openStyle(cur)),h('hr'),
+    STANDALONE?item('open','Sincronizzazione…',openSync):null,STANDALONE?item('bell','Notifiche…',openNotify):null,item('open','Apri file…',openFile),item('save','Salva file',saveFile),h('hr'),
     item('restore','Ripristina i dati precedenti',restoreBackup),item('info','Come funziona',openHelp),h('hr'),
     h('small',null,'Ultimo file salvato: '+fmtDT(M().fileSavedAt)));
   scrim.addEventListener('click',close); document.body.append(scrim,m);
@@ -1903,6 +2266,8 @@ function openHelp(){
     h('li',null,h('b',null,'Apri file '),'(menu ⋯) carica un Agenda.json, per esempio da OneDrive. Se ti sbagli, «Ripristina i dati precedenti» torna a prima.'),
     h('li',null,h('b',null,'Sfoglia '),'con le frecce in alto, con ← → sulla tastiera o scorrendo il dito a destra e a sinistra. Le linguette a destra portano ai mesi.'),
     STANDALONE?h('li',null,h('b',null,'Sincronizzazione: '),'menu ⋯ → «Sincronizzazione…» collega l\'agenda al tuo Google Drive con il collegamento permanente: si allinea da sola su Mac, iPad e iPhone, anche mentre la usi. Il pallino in alto è verde quando è tutto a posto; mentre scrivi, le novità dagli altri dispositivi aspettano che tu finisca.'):null,
+    STANDALONE?h('li',null,h('b',null,'Notifiche: '),'menu ⋯ → «Notifiche…» le attiva su ogni dispositivo. Ti avvisano prima degli appuntamenti, all\'ora scelta per le cose da fare, la mattina dei compleanni e con il riepilogo della giornata. Per una singola voce: ⋯ accanto alla voce → Promemoria.'):null,
+    h('li',null,h('b',null,'Pulsante + '),'(telefono e iPad): aggiunge al volo un appuntamento, una cosa da fare, una nota o un compleanno nel giorno che scegli.'),
     h('li',null,h('b',null,'Compleanni: '),'nella pagina «Compleanni» (linguetta Auguri) scegli giorno e mese e scrivi il nome; ogni anno il compleanno compare evidenziato nel giorno giusto. Con l\'anno di nascita vedi anche quanti anni compie.'),
     h('li',null,h('b',null,'Stile: '),'il pulsante «Stile» in alto cambia tutti i colori (anche lo sfondo dietro l\'agenda), il carattere e la grandezza, anche solo per Appuntamenti, Cose da fare o Note. Scegli se applicarlo a questa settimana, al mese, all\'anno o a tutte le pagine: vince sempre la scelta più specifica.'),
     h('li',null,h('b',null,'Sposta e copia: '),'il pulsante ⋯ accanto a un appuntamento, a una cosa da fare o alle Note (anche negli Elenchi) apre «Sposta in un altro giorno», «Copia in un altro giorno» ed «Elimina». Dopo lo spostamento puoi sempre premere «Annulla».'),
@@ -1945,22 +2310,64 @@ document.addEventListener('keydown',e=>{const t=e.target; if(t&&(t.tagName==='IN
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='s'){e.preventDefault(); saveFile();}});
 
 /* ---------- boot ---------- */
+function updateTabs(){if(!cur) return; const t=cur.t; const on={week:t==='week'||t==='day',year:t==='year'||t==='month',list:t==='list',index:t==='info'||t==='bday'||t==='note'};
+  document.querySelectorAll('#tabbar button').forEach(b=>{const k=b.dataset.tab; b.classList.toggle('on',!!on[k]); b.setAttribute('aria-current',on[k]?'page':'false');});
+  document.body.classList.toggle('noting',t==='note');}
+function tabGo(k){if(k==='index'){openIndex(); return;}
+  if(k==='week'){const tw=initialRef(); if(cur&&cur.t==='week'&&cur.w===tw.w){goToday(); return;} go(tw,0); return;}
+  if(k==='year'){const y=Math.min(Math.max(Y(today()),years()[0]),years()[years().length-1]); go(prefs.annualMode==='month'?{t:'month',y,m:Mo(today())}:{t:'year',y},0); return;}
+  if(k==='list') go({t:'list',k:(cur&&cur.t==='list'?cur.k:'appt')},0);}
+/* ---------- aggiunta veloce (pulsante +) ---------- */
+function quickDay(){const t=today(); if(cur&&cur.t==='day') return cur.d; if(cur&&cur.t==='week') return (t>=cur.w&&t<=addDays(cur.w,6))?t:cur.w; return t<START?START:t;}
+function openQuickAdd(kind){
+  let type=kind||'appt'; let close=null; const body=h('div');
+  const types=[['appt','cal','Appuntamento'],['todo','todo','Cosa da fare'],['note','note','Nota'],['bday','cake','Compleanno']];
+  const tbar=h('div',{class:'qtype',role:'group','aria-label':'Che cosa vuoi aggiungere'});
+  const txt=h('textarea',{class:'fin qtext',rows:'2',id:'qText',style:{height:'auto',padding:'10px 12px',resize:'none'}});
+  const date=h('input',{type:'date',class:'fin',id:'qDate',value:quickDay(),min:START,'aria-label':'Giorno'});
+  let time='09:00'; const tp=h('span'); let rem=null, remT=''; const rp=h('div',{class:'qrow',style:{marginTop:'10px'}});
+  const go2=h('button',{type:'button',class:'btn primary',id:'qGo'},'Aggiungi');
+  function drawTypes(){tbar.textContent=''; types.forEach(([k,ic,l])=>tbar.append(h('button',{type:'button',class:k===type?'on':'','aria-pressed':String(k===type),on:{click:()=>{if(k==='bday'){if(close) close(); openBdayAdd(); return;} type=k; drawTypes(); drawFields();}}},icon(ic),l)));}
+  function drawFields(){txt.placeholder=type==='appt'?'Che cosa? (es. Dentista)':type==='todo'?'Che cosa devi fare?':'Scrivi la nota…';
+    const d=D(date.value,false); time=nextTime(d?d.a:[]); tp.textContent=''; tp.style.display=type==='appt'?'':'none'; if(type==='appt') tp.append(timePick(time,v=>{time=v;},'q'));
+    rp.textContent=''; rp.style.display=type==='note'?'none':'';
+    if(type==='appt'){const sel=h('select',{class:'fin',id:'qRem','aria-label':'Promemoria'},REM_OPTS.map(([v,l])=>h('option',{value:String(v)},v==='def'?'Promemoria come sempre ('+remLabel(M().settings.notify.apptMin)+')':l))); sel.value=rem==null?'def':String(rem); sel.addEventListener('change',()=>{rem=sel.value==='def'?null:+sel.value;}); rp.append(icon('bell'),sel);}
+    else if(type==='todo'){rp.append(icon('bell'),h('span',{class:'note-inline',style:{margin:'0'}},'Promemoria alle'),timePick(remT,v=>{remT=v;},'qr'));}}
+  date.addEventListener('change',drawFields);
+  go2.addEventListener('click',()=>{const x=txt.value.trim(); const dk=date.value; if(!x){txt.focus(); toast('Scrivi prima che cosa aggiungere.'); return;} if(!dk||dk<START){toast('Scegli un giorno dal 26 ottobre 2026 in poi.'); return;}
+    const d=D(dk,true);
+    if(type==='appt'){const a={id:rid(),t:time,x,k:false}; if(rem!=null) a.r=rem; d.a.push(a); sortAppts(d.a);}
+    else if(type==='todo'){const c={id:rid(),x,k:false}; if(remT) c.rt=remT; d.c.push(c);}
+    else d.n=(d.n||'').trim()?d.n.replace(/\s+$/,'')+'\n'+x:x;
+    touchDay(dk); if(close) close();
+    const visible=cur&&((cur.t==='week'&&dk>=cur.w&&dk<=addDays(cur.w,6))||(cur.t==='day'&&cur.d===dk));
+    if(visible) rerender();
+    toast((type==='appt'?'Appuntamento aggiunto':type==='todo'?'Cosa da fare aggiunta':'Nota aggiunta')+' a '+dayName(dk)+'.',visible?null:'Vai',visible?null:()=>go({t:'week',w:mondayOf(dk)},dk<(cur&&cur.w||dk)?-1:1),6000);});
+  drawTypes(); drawFields();
+  body.append(tbar,h('label',{class:'flab',for:'qText'},'Testo'),txt,h('div',{class:'qrow',style:{marginTop:'10px'}},date,tp),rp);
+  close=modal('Aggiungi',[body],[go2]);
+  setTimeout(()=>txt.focus(),60);
+}
 function measureBar(){document.documentElement.style.setProperty('--bar-h',$('#bar').offsetHeight+'px');}
 async function boot(){
+  [['tWeek','cal'],['tYear','yr'],['tList','list'],['tIndex','book']].forEach(([id,ic])=>$('#'+id).prepend(icon(ic)));
+  document.querySelectorAll('#tabbar button').forEach(b=>b.addEventListener('click',()=>tabGo(b.dataset.tab)));
+  $('#fab').append(icon('plus')); $('#fab').addEventListener('click',()=>openQuickAdd());
+  $('#bMore').append(h('b',{class:'dot',id:'moreDot',hidden:true}));
   $('#bIndex').append(icon('menu')); $('#bPrev').append(icon('left')); $('#bNext').append(icon('right')); $('#bMore').append(icon('more')); $('#bSave').prepend(icon('save'));
   $('#bIndex').addEventListener('click',openIndex); $('#bPrev').addEventListener('click',goPrev); $('#bNext').addEventListener('click',goNext);
   $('#bToday').addEventListener('click',goToday); $('#bStyle').prepend(icon('palette')); $('#bStyle').addEventListener('click',()=>openStyle(cur)); $('#bSave').addEventListener('click',saveFile); $('#bMore').addEventListener('click',openMore);
-  measureBar(); window.addEventListener('resize',measureBar); if(window.ResizeObserver) new ResizeObserver(measureBar).observe($('#bar'));
+  measureBar(); window.addEventListener('resize',()=>{measureBar(); if(cur) $('#pTitle').textContent=pageTitle(cur);}); if(window.ResizeObserver) new ResizeObserver(measureBar).observe($('#bar'));
   const dret=DRIVE_OK?driveHandleReturn():null;
   $('#sync').addEventListener('click',()=>{if(!STANDALONE){openHelp(); return;} if(!SC.on&&DRIVE_OK&&DRV.on&&!tokenOk()){driveLogin(false); return;} openSync();});
   $('#sbX').append(icon('close')); $('#sbX').addEventListener('click',()=>hideBanner());
   (()=>{const gf=document.getElementById('gfont'); if(!gf) return; const on=()=>{gf.media='all'; if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>view.querySelectorAll('textarea.auto').forEach(autosize));}; if(gf.sheet) on(); else gf.addEventListener('load',on);})();
   const loaded=await loadLocal();
   if(loaded){S.docs=loaded.docs||{}; (loaded.dirty||[]).forEach(k=>dirty.add(k)); remoteKeys=new Set(loaded.remoteKeys||[]);}
-  ensureDefaults(); cur=initialRef(); render(0); setSync('init');
+  ensureDefaults(); cur=initialRef(); {const m=/^#giorno=(\d{4}-\d\d-\d\d)$/.exec(location.hash); if(m&&m[1]>=START){cur={t:'day',d:m[1]}; try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}} render(0); setSync('init');
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>view.querySelectorAll('textarea.auto').forEach(autosize));
   if(STANDALONE){try{if(navigator.storage&&navigator.storage.persist) navigator.storage.persist();}catch(e){}
-    if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{});}}
+    if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{}); navigator.serviceWorker.addEventListener('message',e=>{const d=e.data&&e.data.apri; if(d&&/^\d{4}-\d\d-\d\d$/.test(d)&&d>=START) go({t:'day',d},'z');}); setTimeout(checkNotify,4000);}}
   await initRemote(); updateBar(); lateLocal();
   if(STANDALONE&&SC.on){setSync('sbusy'); scSync(true);}
   else if(DRIVE_OK){
