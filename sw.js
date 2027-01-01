@@ -1,9 +1,10 @@
 /* Agenda: copia locale del programma per aprirla subito, anche senza internet, e arrivo delle notifiche.
    I dati dell'agenda non passano da qui. */
-const CACHE='agenda-v4', FONTS='agenda-fonts-v2';
-const SHELL=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
+const CACHE='agenda-v5';
+const SHELL=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png',
+  './caratteri.css','./carattere-bodoni-moda-latin.woff2','./carattere-instrument-sans-latin.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==FONTS).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 /* La pagina: si prova la versione nuova da internet, ma se la rete è lenta dopo 3 secondi si apre la copia già salvata. */
 function page(e){
   const net=fetch(new URL('./index.html',self.registration.scope).href,{cache:'no-cache',credentials:'same-origin'}).then(r=>{if(r.ok){const cp=r.clone(); return caches.open(CACHE).then(c=>c.put('./index.html',cp)).then(()=>r,()=>r);} return r;});
@@ -21,9 +22,6 @@ self.addEventListener('fetch',e=>{
     if(req.mode==='navigate'||url.pathname.endsWith('/')||url.pathname.endsWith('index.html')){e.respondWith(page(e)); return;}
     e.respondWith(caches.match(req).then(m=>m||fetch(req).then(r=>{if(r.ok){const cp=r.clone(); caches.open(CACHE).then(c=>c.put(req,cp));} return r;})));
     return;}
-  if(url.host==='fonts.googleapis.com'||url.host==='fonts.gstatic.com'){
-    e.respondWith(caches.open(FONTS).then(c=>c.match(req).then(m=>m||fetch(req).then(r=>{if(r.ok||r.type==='opaque') c.put(req,r.clone()); return r;}))));
-  }
 });
 /* Notifiche: arrivano dal tuo script Google, anche ad agenda chiusa. */
 self.addEventListener('push',e=>{
